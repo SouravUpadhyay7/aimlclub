@@ -114,7 +114,7 @@ const Footer = () => {
           <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
             <div className="text-center md:text-left">
               <p className="text-foreground/60 text-sm">
-                © 2025 PredAIction - TBIT AIML Club. All rights reserved.
+                © 2026 PredAIction - TBIT AIML Club. All rights reserved.
               </p>
               <p className="text-foreground/40 text-xs mt-1">
                 Built with 💙 for the future of AI

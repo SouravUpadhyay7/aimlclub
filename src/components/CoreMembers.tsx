@@ -2,9 +2,10 @@ import { useEffect, useRef, useState } from 'react';
 import { Linkedin } from 'lucide-react';
 import member1 from '@/assets/members pic/Abhinav.jpeg';
 
-import member2 from '@/assets/members pic/sourav.jpg';
+import member2 from '@/assets/members pic/sourav.jpeg';
 import member3 from '@/assets/members pic/yash.png';
-
+import member4 from '@/assets/members pic/nishi.jpeg';
+import member5 from '@/assets/members pic/sk arin.jpg';
 
 
 
@@ -13,16 +14,6 @@ const CoreMembers = () => {
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef(null);
 
-// HOD moved to AcademicGuide section
-/*const hod = {
-  name: "Dr. Jyoti Sekhar Banerjee",
-  role: "Head of Department",
-  image: hodImage,
-  skills: ["AI Research", "Machine Learning", "Academic Leadership"],
-  description: "Dr. Jyoti Sekhar Banerjee, Ph.D. (Engg.), serves as the Head of the CSE (AI & ML) Department at Bengal Institute of Technology, Kolkata. With nearly two decades of teaching, research, and academic leadership, he has published over 70 research papers in reputed international journals, conferences, and book chapters. A former Post-Doctoral Fellow at Nottingham Trent University (UK), he also leads the institute’s R&D and IPR initiatives. Actively involved in professional bodies like ISTE, CSI, and IETE, Dr. Banerjee continues to guide the department with vision, innovation, and excellence.",
-  linkedin: "https://www.linkedin.com/in/dr-jyoti-sekhar-banerjee-6b052718b/",
-  isHOD: true
-};*/
 
 
   const members = [
@@ -48,13 +39,33 @@ const CoreMembers = () => {
 
       {
       name: "Yash Mohan",
-      role: "Content Lead",
+      role: "Technical Support Coordinator",
       image: member3,
-      skills: ["Python", "Machine Learning", "NLP"],
-      description: "Building AI solutions with Python, ML, and NLP.",
+      skills: ["Content Strategy", "Technical Writing", "Python"],
+  description: "Creating technical content, posts, and documentation for club activities.",
       year: "3rd Year",
       linkedin: "https://www.linkedin.com/in/yash-mhn/" // Add actual LinkedIn URL
     },
+
+    {
+      name: "Nishi Kumari",
+      role: "Technical Support Coordinator",
+      image: member4,
+       skills: ["Content Creation", "Social Media", "ML Basics"],
+  description: "Managing content planning, social posts, and event promotions.",
+      year: "3rd Year",
+      linkedin: "to be added" // Add actual LinkedIn URL
+    },
+
+    {
+  name: "SK Arin",
+  role: "Event Anchor & Outreach Coordinator",
+  image: member5,
+  skills: ["Public Speaking", "Event Hosting", "Python Basics"],
+  description: "Primary anchor for club events, workshops, and sessions with strong communication and technical understanding.",
+  year: "3rd Year",
+  linkedin: "To be added"
+},
 
   ];
 

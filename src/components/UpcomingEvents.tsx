@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Calendar, Clock, Users, MapPin, User } from 'lucide-react';
-import deepLearningImg from '@/assets/mlwrkshop.png';
-import aiEthicsImg from '@/assets/genai.png';
-import computerVisionImg from '@/assets/event-computer-vision.jpg';
+import frostyCodeImg from '@/assets/eventsposter/WhatsApp Image 2026-01-09 at 8.32.30 PM.jpeg';
+
 
 interface Event {
   id: string;
@@ -24,46 +23,22 @@ const UpcomingEvents = () => {
 
   // Static fallback events (shown when no admin events exist)
   const staticEvents = [
-    {
-      id: "static-1",
-      title: "Machine Learning Workshop",
-      description: "Hands-on workshop covering neural networks, backpropagation, and building your first deep learning model with TensorFlow.",
-      date: "To be Declared",
-      time: "To be Declared",
-      teacher: "To be Declared",
-      location: "To be Declared",
-      attendees: "50+ Expected",
-      level: "Beginner to Intermediate",
-      slug: "deep-learning-workshop",
-      image: deepLearningImg
-    },
-    {
-      id: "static-2",
-      title: "Generative AI",
-      description: "Discover how Generative AI is transforming industries with creativity, automation, and intelligence. Join us for an engaging workshop to explore real-world applications, tools, and hands-on learning.",
-      date: "To be Declared",
-      time: "To be Declared",
-      teacher: "To be Declared",
-      location: "To be Declared",
-      attendees: "100+ Expected",
-      level: "All Levels",
-      slug: "ai-ethics-symposium",
-      image: aiEthicsImg
-    },
-    {
-      id: "static-3",
-      title: "Computer Vision Hackathon",
-      description: "24-hour hackathon focused on computer vision applications. Build innovative solutions using OpenCV, YOLO, and modern CV techniques.",
-      date: "To be Declared",
-      time: "To be Declared",
-      teacher: "To be Declared",
-      location: "To be Declared",
-      attendees: "25+ Teams",
-      level: "Intermediate to Advanced",
-      slug: "computer-vision-hackathon",
-      image: computerVisionImg
-    }
-  ];
+  {
+    id: "static-1",
+    title: "FrostyCode – Python Coding Workshop",
+    description:
+      "Beginner-friendly Python coding workshop by PredAIction (AI & ML Club of TBIT). Learn Python basics, problem-solving, Google Colab hands-on, and an introduction to ML libraries. Includes quizzes, HackerRank practice, prizes, and e-certificate.",
+    date: "January 2026",
+    time: "2:00 PM – 4:00 PM",
+    teacher: "PredAIction Team",
+    location: "BIT Main Building",
+    attendees: "Open for Beginners",
+    level: "Beginner",
+    slug: "frostycode-python-workshop",
+    image: frostyCodeImg
+  },
+];
+
 
   // Load admin events from localStorage
   useEffect(() => {

@@ -8,69 +8,45 @@ const EventDetail = () => {
   const { slug } = useParams<{ slug: string }>();
 
   // Sample event data - in a real app, this would come from an API or database
-  const eventData: Record<string, any> = {
-    'deep-learning-workshop': {
-      title: 'Deep Learning Workshop',
-      date: 'March 15, 2024',
-      time: '2:00 PM - 5:00 PM',
-      location: 'Computer Science Lab 101',
-      attendees: '50+ Expected',
-      level: 'Beginner to Intermediate',
-      instructor: 'Dr. Sarah Chen & Team',
-      description: `Join us for an immersive hands-on workshop covering the fundamentals of deep learning and neural networks. This workshop is designed for students who want to dive deep into the world of artificial intelligence and understand how neural networks work from the ground up.`,
-      agenda: [
-        { time: '2:00 PM - 2:30 PM', topic: 'Introduction to Neural Networks' },
-        { time: '2:30 PM - 3:15 PM', topic: 'Building Your First Neural Network' },
-        { time: '3:15 PM - 3:30 PM', topic: 'Break' },
-        { time: '3:30 PM - 4:15 PM', topic: 'Advanced Architectures (CNNs & RNNs)' },
-        { time: '4:15 PM - 5:00 PM', topic: 'Hands-on Project & Q&A' }
-      ],
-      prerequisites: [
-        'Basic Python programming knowledge',
-        'Understanding of linear algebra',
-        'Familiarity with NumPy and basic ML concepts',
-        'Laptop with Python 3.7+ installed'
-      ],
-      outcomes: [
-        'Understand neural network fundamentals',
-        'Build and train your first deep learning model',
-        'Learn about different neural network architectures',
-        'Gain hands-on experience with TensorFlow/PyTorch'
-      ]
-    },
-    'ai-ethics-symposium': {
-      title: 'AI Ethics Symposium',
-      date: 'March 22, 2024',
-      time: '10:00 AM - 4:00 PM',
-      location: 'Main Auditorium',
-      attendees: '100+ Expected',
-      level: 'All Levels',
-      instructor: 'Industry Experts Panel',
-      description: `Explore the critical ethical considerations in AI development and deployment. This symposium brings together industry leaders, researchers, and ethicists to discuss the responsible development of AI systems.`,
-      agenda: [
-        { time: '10:00 AM - 10:30 AM', topic: 'Opening Keynote: The Future of Ethical AI' },
-        { time: '10:30 AM - 11:30 AM', topic: 'Panel: Bias in Machine Learning' },
-        { time: '11:30 AM - 12:00 PM', topic: 'Coffee Break & Networking' },
-        { time: '12:00 PM - 1:00 PM', topic: 'Workshop: Fairness in AI Systems' },
-        { time: '1:00 PM - 2:00 PM', topic: 'Lunch Break' },
-        { time: '2:00 PM - 3:00 PM', topic: 'Case Studies: AI in Healthcare & Finance' },
-        { time: '3:00 PM - 4:00 PM', topic: 'Interactive Discussion & Closing' }
-      ],
-      prerequisites: [
-        'No technical prerequisites required',
-        'Interest in AI ethics and responsible technology',
-        'Open mind for diverse perspectives'
-      ],
-      outcomes: [
-        'Understand key ethical challenges in AI',
-        'Learn frameworks for responsible AI development',
-        'Network with industry professionals',
-        'Gain insights into AI governance and policy'
-      ]
-    }
-  };
+const eventData: Record<string, any> = {
+  'frostycode-python-workshop': {
+    title: 'FrostyCode – Python Coding Workshop',
+    date: 'January 2026',
+    time: '2:00 PM - 4:00 PM',
+    location: 'BIT Main Building',
+    attendees: 'Open for Beginners',
+    level: 'Beginner',
+    instructor: 'PredAIction Team (AI & ML Club, TBIT)',
+    description: `FrostyCode is a beginner-friendly Python coding workshop organized by PredAIction, the official AI & ML club of TBIT. This session is designed for students starting from zero, focusing on Python fundamentals, problem-solving, and hands-on practice using Google Colab. Participants will also get an introduction to machine learning libraries along with quizzes, challenges, and exciting rewards.`,
+    
+    agenda: [
+      { time: '2:00 PM - 2:15 PM', topic: 'Welcome & Introduction to FrostyCode' },
+      { time: '2:15 PM - 2:45 PM', topic: 'Python Basics & Syntax' },
+      { time: '2:45 PM - 3:15 PM', topic: 'Problem Solving & Logical Thinking' },
+      { time: '3:15 PM - 3:30 PM', topic: 'Short Break & Quiz' },
+      { time: '3:30 PM - 3:50 PM', topic: 'Google Colab Hands-On Practice' },
+      { time: '3:50 PM - 4:00 PM', topic: 'Intro to ML Libraries & Closing' }
+    ],
 
-  const event = eventData[slug || ''] || eventData['deep-learning-workshop'];
+    prerequisites: [
+      'No prior coding experience required',
+      'Laptop or mobile device with internet access',
+      'Google account for Colab',
+      'Willingness to learn'
+    ],
+
+    outcomes: [
+      'Understand Python fundamentals',
+      'Develop logical problem-solving skills',
+      'Get hands-on experience with Google Colab',
+      'Introduction to machine learning libraries',
+      'Earn an e-certificate and participate in quizzes & challenges'
+    ]
+  },
+};
+
+
+  const event = eventData[slug || ''] || eventData['frostycode-python-workshop'];
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -196,13 +172,18 @@ const EventDetail = () => {
 
               {/* Register Button */}
               <div className="cyber-card p-6 rounded-2xl text-center">
-                <Button className="w-full bg-cyber-blue hover:bg-cyber-blue/90 text-deep-space font-orbitron font-semibold py-3 rounded-xl glow-hover transition-all duration-300">
+                <Button 
+                  className="w-full bg-cyber-blue hover:bg-cyber-blue/90 text-deep-space font-orbitron font-semibold py-3 rounded-xl glow-hover transition-all duration-300"
+                  onClick={() => window.open('https://docs.google.com/forms/d/e/1FAIpQLSdsv22wZ4zll3FTScoBRRxoJeVCFmrgsiqGu_m1DIQ3nKkEZA/viewform', '_blank')}
+                >
                   Register Now
                 </Button>
                 <p className="text-xs text-foreground/60 mt-3">
                   Registration closes 24 hours before the event
                 </p>
               </div>
+
+              
             </div>
           </div>
         </div>
