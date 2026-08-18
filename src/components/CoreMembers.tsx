@@ -23,7 +23,7 @@ const CoreMembers = () => {
       image: member1,
       skills: ["IoT", "Computer Vision", "Python"],
       description: "Leading the club with passion for AI research and innovation",
-      year: "3rd Year",
+      year: "4th Year",
       linkedin: "https://www.linkedin.com/in/abhinavbit/" // Add actual LinkedIn URL
     },
 
@@ -33,7 +33,7 @@ const CoreMembers = () => {
       image: member2,
       skills: ["Python", "Machine Learning", "NLP"],
       description: "Building AI solutions with Python, ML, and NLP.",
-      year: "3rd Year",
+      year: "4th Year",
       linkedin: "https://www.linkedin.com/in/sourav-upadhyay-00a975276/" // Add actual LinkedIn URL
     },
 
@@ -43,7 +43,7 @@ const CoreMembers = () => {
       image: member3,
       skills: ["Content Strategy", "Technical Writing", "Python"],
   description: "Creating technical content, posts, and documentation for club activities.",
-      year: "3rd Year",
+      year: "4th Year",
       linkedin: "https://www.linkedin.com/in/yash-mhn/" // Add actual LinkedIn URL
     },
 
@@ -53,7 +53,7 @@ const CoreMembers = () => {
       image: member4,
        skills: ["Content Creation", "Social Media", "ML Basics"],
   description: "Managing content planning, social posts, and event promotions.",
-      year: "3rd Year",
+      year: "4th Year",
       linkedin: "to be added" // Add actual LinkedIn URL
     },
 
@@ -63,7 +63,7 @@ const CoreMembers = () => {
   image: member5,
   skills: ["Public Speaking", "Event Hosting", "Python Basics"],
   description: "Primary anchor for club events, workshops, and sessions with strong communication and technical understanding.",
-  year: "3rd Year",
+  year: "4th Year",
   linkedin: "To be added"
 },
 

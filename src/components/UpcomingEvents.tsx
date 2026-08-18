@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Calendar, Clock, Users, MapPin, User } from 'lucide-react';
-import frostyCodeImg from '@/assets/eventsposter/WhatsApp Image 2026-01-09 at 8.32.30 PM.jpeg';
+
 
 
 interface Event {
@@ -22,8 +22,8 @@ const UpcomingEvents = () => {
   const sectionRef = useRef(null);
 
   // Static fallback events (shown when no admin events exist)
-  const staticEvents = [
-  {
+  const staticEvents: any[] = [
+/*  {
     id: "static-1",
     title: "FrostyCode – Python Coding Workshop",
     description:
@@ -36,7 +36,7 @@ const UpcomingEvents = () => {
     level: "Beginner",
     slug: "frostycode-python-workshop",
     image: frostyCodeImg
-  },
+  },*/
 ];
 
 
