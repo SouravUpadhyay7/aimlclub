@@ -12,6 +12,9 @@ import Footer from '@/components/Footer';
 import LoadingScreen from '@/components/LoadingScreen';
 import CursorEffects from '@/components/CursorEffects';
 import ParallaxEffects, { FloatingShapes } from '@/components/ParallaxEffects';
+import { TopicMarquee } from '@/components/ui/marquee';
+import CtaBand from '@/components/CtaBand';
+import ScrollProgress from '@/components/ScrollProgress';
 import AITerminal from '@/components/AITerminal';
 
 const Index = () => {
@@ -38,10 +41,13 @@ const Index = () => {
         {/* Advanced Effects */}
         <CursorEffects />
         <FloatingShapes />
+        <div className="aurora-bg" aria-hidden="true" />
 
+        <ScrollProgress />
         <Navigation />
         <main>
           <Hero />
+          <TopicMarquee />
           <About />
           <AcademicGuide />
           <CoreMembers />
@@ -64,6 +70,7 @@ const Index = () => {
 
           <EventsGallery />
           {/* <Achievements /> */}
+          <CtaBand />
           <Contact />
         </main>
         <Footer />

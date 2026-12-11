@@ -1,4 +1,5 @@
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&family=Exo+2:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap');
+/* Color theme + fonts: "AJCybernetics Theme" by seenuathlete1102 — 21st.dev/community/themes/ajcybernetics-theme-1793173566868 */
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Outfit:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&family=Exo+2:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -9,51 +10,51 @@
 @layer base {
   :root {
     /* Dark Blue Primary */
-    --background: 230 35% 7%;
-    --foreground: 210 40% 98%;
+    --background: 210 17% 98%;
+    --foreground: 240 63% 7%;
 
     /* Card Colors */
-    --card: 230 35% 9%;
-    --card-foreground: 210 40% 98%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 63% 7%;
 
     /* Popover */
-    --popover: 230 35% 9%;
-    --popover-foreground: 210 40% 98%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 63% 7%;
 
     /* Primary - Cyber Blue */
-    --primary: 217 91% 60%;
-    --primary-foreground: 230 35% 7%;
+    --primary: 21 90% 48%;
+    --primary-foreground: 0 0% 100%;
 
     /* Secondary - Neon Green */
-    --secondary: 174 72% 56%;
-    --secondary-foreground: 230 35% 7%;
+    --secondary: 240 100% 97%;
+    --secondary-foreground: 240 63% 7%;
 
     /* Muted */
-    --muted: 230 35% 15%;
-    --muted-foreground: 215 20% 65%;
+    --muted: 240 100% 97%;
+    --muted-foreground: 240 12% 36%;
 
     /* Accent - Electric Red */
-    --accent: 348 83% 47%;
-    --accent-foreground: 210 40% 98%;
+    --accent: 38 92% 50%;
+    --accent-foreground: 240 63% 7%;
 
     /* Destructive */
     --destructive: 0 84% 60%;
     --destructive-foreground: 210 40% 98%;
 
     /* Borders and Inputs */
-    --border: 230 35% 20%;
-    --input: 230 35% 15%;
-    --ring: 217 91% 60%;
+    --border: 195 15% 88%;
+    --input: 195 15% 88%;
+    --ring: 32 100% 50%;
 
     --radius: 0.75rem;
 
     /* Custom Design Tokens */
-    --cyber-blue: 217 91% 60%;
-    --neon-green: 174 72% 56%;
-    --electric-red: 348 83% 47%;
-    --deep-space: 230 35% 7%;
-    --dark-matter: 230 35% 9%;
-    --cosmic-purple: 271 81% 56%;
+    --cyber-blue: 272 100% 46%;
+    --neon-green: 168 100% 28%;
+    --electric-red: 311 100% 42%;
+    --deep-space: 210 17% 98%;
+    --dark-matter: 240 100% 97%;
+    --cosmic-purple: 272 100% 50%;
     
     /* Gradients */
     --gradient-hero: linear-gradient(135deg, hsl(var(--deep-space)), hsl(var(--cyber-blue) / 0.3), hsl(var(--neon-green) / 0.2));
@@ -91,13 +92,13 @@
 
   .dark {
     --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
+    --foreground: 240 63% 7%;
 
     --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
+    --card-foreground: 240 63% 7%;
 
     --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
+    --popover-foreground: 240 63% 7%;
 
     --primary: 210 40% 98%;
     --primary-foreground: 222.2 47.4% 11.2%;
@@ -109,7 +110,7 @@
     --muted-foreground: 215 20.2% 65.1%;
 
     --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
+    --accent-foreground: 240 63% 7%;
 
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 210 40% 98%;
@@ -202,15 +203,15 @@
 
   body {
     @apply bg-background text-foreground font-space;
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: 'Outfit', sans-serif;
   }
 
   .font-jetbrains {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'Fira Code', monospace;
   }
 
   .font-space {
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: 'Outfit', sans-serif;
   }
 
   .font-orbitron {
@@ -1543,3 +1544,48 @@
   transform: translate(-50%, -50%);
   animation: neural-expand 4s ease-out forwards;
 }
+/* ---- Redesign: global aurora backdrop ---- */
+.aurora-bg {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(60rem 40rem at 10% 20%, hsl(187 100% 50% / 0.10), transparent 60%),
+    radial-gradient(50rem 40rem at 90% 55%, hsl(21 90% 48% / 0.12), transparent 60%),
+    radial-gradient(45rem 35rem at 30% 95%, hsl(272 100% 50% / 0.14), transparent 60%);
+  animation: aurora-shift 18s ease-in-out infinite alternate;
+}
+@keyframes aurora-shift { to { transform: translate3d(0, -3%, 0) scale(1.08); opacity: .85; } }
+main, footer { position: relative; z-index: 1; }
+html { scroll-behavior: smooth; }
+
+body { background: hsl(var(--background)); }
+.text-gradient { background-image: linear-gradient(90deg, hsl(21 90% 55%), hsl(187 100% 55%)) !important; }
+
+/* ===== Light-mode overrides for legacy dark classes (AJCybernetics light palette) ===== */
+html { color-scheme: light; }
+body { background: hsl(var(--background)); color: hsl(var(--foreground)); }
+.aurora-bg {
+  background:
+    radial-gradient(55rem 38rem at 8% 12%, hsl(21 90% 55% / 0.10), transparent 60%),
+    radial-gradient(50rem 40rem at 95% 45%, hsl(272 100% 60% / 0.08), transparent 60%),
+    radial-gradient(45rem 35rem at 25% 95%, hsl(168 100% 40% / 0.08), transparent 60%) !important;
+}
+.text-gradient { background-image: linear-gradient(90deg, hsl(21 90% 48%), hsl(311 100% 45%)) !important; }
+.neon-text, .neon-green-text, .neon-red-text { text-shadow: none !important; }
+.neon-text { color: hsl(var(--foreground)) !important; }
+.neon-green-text { color: hsl(168 100% 28%) !important; }
+.neon-red-text { color: hsl(var(--primary)) !important; }
+.cyber-card, .glass-card, .glass-card-premium, .glass-card-subtle, .glass-frosted, .glass-tinted, .glass-morphism-advanced {
+  background: #fff !important;
+  border: 1px solid hsl(195 15% 88%) !important;
+  box-shadow: 0 10px 30px -12px hsl(240 63% 7% / 0.12) !important;
+  backdrop-filter: none !important;
+}
+.cyber-card:hover, .glass-card:hover, .glass-tinted:hover { box-shadow: 0 18px 40px -14px hsl(21 90% 48% / 0.35) !important; border-color: hsl(21 90% 48% / 0.5) !important; }
+.cyber-card::before, .glass-card::before, .glass-card::after, .glass-tinted::before, .glass-morphism-advanced::before { display: none !important; }
+.glass-button { background: hsl(var(--primary)) !important; color: #fff !important; border: none !important; box-shadow: 0 8px 20px -8px hsl(21 90% 48% / 0.6) !important; }
+.glass-nav { background: rgba(255,255,255,.8) !important; border-bottom: 1px solid hsl(195 15% 88%); }
+.animated-bg, .cyber-grid { background: transparent !important; }
+.particle, .neural-node, .neural-connection, .floating-particles, .neural-network { opacity: .35; }
+input, textarea { color: hsl(var(--foreground)); }
+
+.font-display { font-family: 'Bricolage Grotesque', 'Outfit', sans-serif; }
