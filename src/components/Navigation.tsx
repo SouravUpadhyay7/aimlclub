@@ -1,161 +1,125 @@
 import { useState, useEffect } from 'react';
-import { Button } from '@/components/ui/button';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import logo from '@/assets/bg pics/IDENTITY.png';
-import secondLogo from '@/assets/bit.jpg'; // <-- Add your second logo here
+import secondLogo from '@/assets/bit.jpg';
+
+const navItems = [
+  { name: 'About', id: 'about' },
+  { name: 'Faculty', id: 'academic-guide' },
+  { name: 'Team', id: 'members' },
+  { name: 'Events', id: 'events' },
+  { name: 'Gallery', id: 'gallery' },
+  { name: 'Contact', id: 'contact' },
+];
 
 const Navigation = () => {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-
-  const navItems = [
-    { name: 'About', href: '#about' },
-    { name: 'Visionary Head', href: '#academic-guide' },
-    { name: 'Team', href: '#members' },
-    { name: 'Events', href: '#events' },
-    { name: 'Gallery', href: '#gallery' },
-    { name: 'Contact', href: '#contact' }
-  ];
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState('');
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 40);
+      let current = '';
+      for (const n of navItems) {
+        const el = document.getElementById(n.id);
+        if (el && el.getBoundingClientRect().top < window.innerHeight * 0.4) current = n.id;
+      }
+      setActive(current);
     };
-
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const scrollToSection = (sectionId: string) => {
-    const element = document.getElementById(sectionId.replace('#', ''));
-    if (element) {
-      const offsetTop = element.offsetTop - 80; // Account for fixed navbar
-      window.scrollTo({
-        top: offsetTop,
-        behavior: 'smooth'
-      });
-    }
-    setIsMobileMenuOpen(false);
+  const go = (id: string) => {
+    const el = document.getElementById(id);
+    if (el) window.scrollTo({ top: el.offsetTop - 70, behavior: 'smooth' });
+    setOpen(false);
   };
-
-  const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth'
-    });
-    setIsMobileMenuOpen(false);
-  };
+  const top = () => { window.scrollTo({ top: 0, behavior: 'smooth' }); setOpen(false); };
 
   return (
     <>
-      <nav
-        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-500 ${
-          isScrolled ? 'glass-nav' : 'bg-transparent'
-        }`}
+      <motion.header
+        initial={{ y: -80, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.7, ease: 'easeOut' }}
+        className="fixed top-4 inset-x-0 z-40 flex justify-center px-4"
       >
-        <div className="max-w-6xl mx-auto px-4">
-          <div className="flex items-center justify-between h-16">
-            {/* Logos + Title */}
-            <button 
-              onClick={scrollToTop}
-              className="flex items-center space-x-3 group"
-            >
-              {/* New Left Logo */}
-              <img 
-                src={secondLogo} 
-                alt="Left Logo" 
-                className="w-8 h-8 rounded-lg group-hover:scale-110 transition-transform duration-300"
-              />
-
-              {/* PredAIction Logo */}
-              <img 
-                src={logo} 
-                alt="PredAIction Logo" 
-                className="w-10 h-10 rounded-lg group-hover:scale-110 transition-transform duration-300"
-              />
-
-              {/* Text */}
-              <div className="hidden sm:block">
-                <h1 className="text-xl font-orbitron font-bold text-gradient">
-                  PredAIction
-                </h1>
-                <p className="text-xs text-cyber-blue -mt-1">TBIT AIML Club</p>
-              </div>
-            </button>
-
-            {/* Desktop Navigation */}
-            <div className="hidden md:flex items-center space-x-8">
-              {navItems.map((item) => (
-                <button
-                  key={item.name}
-                  onClick={() => scrollToSection(item.href)}
-                  className="text-foreground/80 hover:text-cyber-blue font-rajdhani font-medium transition-all duration-300 relative group"
-                >
-                  {item.name}
-                  <div className="absolute -bottom-1 left-0 w-0 h-0.5 bg-cyber-blue transition-all duration-300 group-hover:w-full" />
-                </button>
-              ))}
-            </div>
-
-            {/* Mobile Menu Button */}
-            <Button
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="md:hidden bg-transparent hover:bg-cyber-blue/10 text-cyber-blue border border-cyber-blue/30 p-2"
-            >
-              {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-            </Button>
-          </div>
-        </div>
-      </nav>
-
-      {/* Mobile Menu */}
-      <div
-        className={`fixed inset-0 z-30 md:hidden transition-all duration-300 ${
-          isMobileMenuOpen ? 'opacity-100 visible' : 'opacity-0 invisible'
-        }`}
-      >
-        <div className="absolute inset-0 bg-deep-space/95 backdrop-blur-md" />
-        <div className="relative z-10 flex flex-col items-center justify-center h-full space-y-8">
-          <button 
-            onClick={scrollToTop}
-            className="flex items-center space-x-3 mb-8 group"
-          >
-            {/* New Left Logo */}
-            <img 
-              src={secondLogo} 
-              alt="Left Logo" 
-              className="w-10 h-10 rounded-lg group-hover:scale-110 transition-transform duration-300"
-            />
-
-            {/* PredAIction Logo */}
-            <img 
-              src={logo} 
-              alt="PredAIction Logo" 
-              className="w-12 h-12 rounded-lg group-hover:scale-110 transition-transform duration-300"
-            />
-
-            <div>
-              <h1 className="text-2xl font-orbitron font-bold text-gradient">
-                PredAIction
-              </h1>
-              <p className="text-sm text-cyber-blue -mt-1">TBIT AIML Club</p>
-            </div>
+        <nav
+          className={`flex items-center gap-2 rounded-full border px-3 py-2 backdrop-blur-xl transition-all duration-500 ${
+            scrolled ? 'border-border bg-white/85 shadow-[0_8px_30px_-8px_hsl(240_63%_7%/0.2)]' : 'border-border bg-white/60'
+          }`}
+        >
+          <button onClick={top} className="flex items-center gap-2 pl-1 pr-3" aria-label="Back to top">
+            <img src={secondLogo} alt="TBIT" className="w-7 h-7 rounded-full" />
+            <img src={logo} alt="PredAIction" className="w-8 h-8 rounded-full" />
+            <span className="hidden sm:block font-orbitron font-bold text-sm text-gradient">PredAIction</span>
           </button>
 
-          {navItems.map((item, index) => (
-            <button
-              key={item.name}
-              onClick={() => scrollToSection(item.href)}
-              className={`text-2xl font-orbitron font-medium text-foreground/80 hover:text-cyber-blue transition-all duration-300 transform hover:scale-110 fade-in-up ${
-                isMobileMenuOpen ? 'animate' : ''
-              }`}
-              style={{ animationDelay: `${index * 0.1}s` }}
-            >
-              {item.name}
-            </button>
-          ))}
-        </div>
-      </div>
+          <div className="hidden md:flex items-center gap-1">
+            {navItems.map((n) => (
+              <button
+                key={n.id}
+                onClick={() => go(n.id)}
+                className="relative px-4 py-2 rounded-full text-sm font-rajdhani font-semibold tracking-wide text-foreground/75 hover:text-foreground transition-colors"
+              >
+                {active === n.id && (
+                  <motion.span
+                    layoutId="nav-pill"
+                    className="absolute inset-0 rounded-full bg-gradient-to-r from-primary/15 to-[hsl(311_100%_50%)]/10 border border-primary/30"
+                    transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                  />
+                )}
+                <span className="relative">{n.name}</span>
+              </button>
+            ))}
+          </div>
+
+          <a
+            href="https://chat.whatsapp.com/FSPTKCzn5g3BScg3LT55qm?mode=ems_copy_c"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden md:inline-block ml-1 rounded-full bg-primary text-white px-4 py-2 text-sm font-jetbrains font-semibold hover:opacity-90 transition"
+          >
+            Join
+          </a>
+
+          <button
+            onClick={() => setOpen(!open)}
+            className="md:hidden p-2 rounded-full text-cyber-blue border border-cyber-blue/30"
+            aria-label="Menu"
+          >
+            {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
+        </nav>
+      </motion.header>
+
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-30 md:hidden bg-white/95 backdrop-blur-xl flex flex-col items-center justify-center gap-7"
+          >
+            {navItems.map((n, i) => (
+              <motion.button
+                key={n.id}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: i * 0.06 }}
+                onClick={() => go(n.id)}
+                className="font-orbitron text-2xl text-foreground/80 hover:text-cyber-blue"
+              >
+                {n.name}
+              </motion.button>
+            ))}
+          </motion.div>
+        )}
+      </AnimatePresence>
     </>
   );
 };

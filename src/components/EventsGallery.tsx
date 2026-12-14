@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import { X, Home, ExternalLink } from 'lucide-react';
+import { X, Home, ExternalLink, Maximize2 } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { SectionHeading } from '@/components/ui/section-heading';
 import { Button } from '@/components/ui/button';
 import { useSmoothScroll } from '@/hooks/useSmoothScroll';
 import eventImage1 from '@/assets/event-gallery-1.jpg';
@@ -98,105 +100,41 @@ const EventsGallery = () => {
 
   return (
     <>
-      <section id="gallery" ref={sectionRef} className="py-20 px-4 relative animated-bg">
-        {/* Floating Particles Background */}
-        <div className="floating-particles">
-          {[...Array(15)].map((_, i) => (
-            <div
-              key={i}
-              className="particle"
-              style={{
-                left: `${Math.random() * 100}%`,
-                animationDelay: `${Math.random() * 20}s`,
-                animationDuration: `${20 + Math.random() * 10}s`
-              }}
-            />
-          ))}
-        </div>
-
-        {/* Neural Network Background */}
-        <div className="neural-network">
-          {[...Array(8)].map((_, i) => (
-            <div
-              key={i}
-              className="neural-node"
-              style={{
-                left: `${10 + (i * 12)}%`,
-                top: `${20 + Math.random() * 60}%`,
-                animationDelay: `${i * 0.5}s`
-              }}
-            />
-          ))}
-          {[...Array(6)].map((_, i) => (
-            <div
-              key={`connection-${i}`}
-              className="neural-connection"
-              style={{
-                left: `${15 + (i * 15)}%`,
-                top: `${30 + Math.random() * 40}%`,
-                width: `${100 + Math.random() * 200}px`,
-                animationDelay: `${i * 1}s`
-              }}
-            />
-          ))}
-        </div>
-
+      <section id="gallery" ref={sectionRef} className="py-28 px-4 relative">
         <div className="max-w-6xl mx-auto relative z-10">
-          <div className={`text-center mb-16 transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
-            <h2 className="text-5xl md:text-6xl font-orbitron font-bold neon-text mb-6">
-              Events Gallery
-            </h2>
-            <div className="w-20 h-1 bg-gradient-to-r from-electric-red to-neon-green mx-auto mb-8" />
-            <p className="text-xl text-foreground/80 max-w-2xl mx-auto">
-              Capturing moments from our incredible AI/ML journey
-            </p>
-          </div>
-          
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-6">
-            {galleryImages.map((image, index) => (
-              <div 
-                key={index}
-                className={`fade-in-up ${isVisible ? 'animate' : ''} cursor-pointer group`}
-                style={{ animationDelay: `${index * 0.1}s` }}
-                onClick={() => openLightbox(image.src)}
-              >
-                <div className="relative overflow-hidden rounded-xl glass-card-subtle hover:shadow-lg transition-all duration-500 glow-red-hover">
-                  <img 
-                    src={image.src} 
-                    alt={image.alt}
-                    className="w-full h-48 md:h-64 object-cover group-hover:scale-110 transition-transform duration-500"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-deep-space/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    <div className="absolute bottom-4 left-4 right-4">
-                      <p className="text-white font-orbitron font-semibold text-sm">
-                        {image.title}
-                      </p>
-                    </div>
+          <SectionHeading eyebrow="Moments" title="Events Gallery" subtitle="Capturing moments from our AI/ML journey." />
+
+          <div className="grid grid-cols-2 md:grid-cols-4 auto-rows-[11rem] md:auto-rows-[13rem] gap-4">
+            {galleryImages.map((image, index) => {
+              const span = index === 0 ? 'md:col-span-2 md:row-span-2' : index === 3 ? 'md:col-span-2' : '';
+              return (
+                <motion.button
+                  key={index}
+                  type="button"
+                  initial={{ opacity: 0, scale: 0.92 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true, margin: '-40px' }}
+                  transition={{ duration: 0.5, delay: index * 0.07 }}
+                  onClick={() => openLightbox(image.src)}
+                  className={`group relative overflow-hidden rounded-3xl border border-white/10 text-left ${span}`}
+                >
+                  <img src={image.src} alt={image.alt} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent opacity-70 group-hover:opacity-100 transition-opacity" />
+                  <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between">
+                    <p className="font-orbitron text-sm font-semibold text-white">{image.title}</p>
+                    <Maximize2 className="h-4 w-4 text-white/70 opacity-0 group-hover:opacity-100 transition-opacity" />
                   </div>
-                  <div className="absolute top-4 right-4 w-8 h-8 bg-cyber-blue/20 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                    <div className="w-4 h-4 border-2 border-cyber-blue rounded animate-spin" />
-                  </div>
-                </div>
-              </div>
-            ))}
+                </motion.button>
+              );
+            })}
           </div>
 
-          {/* Action Buttons */}
-          <div className={`flex flex-col sm:flex-row gap-4 justify-center items-center mt-12 transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`} style={{ animationDelay: '0.8s' }}>
-            <Button
-              onClick={openMorePics}
-              className="glass-button text-white font-orbitron font-semibold text-lg px-8 py-4 rounded-xl glow-hover transition-all duration-300 transform hover:scale-105 flex items-center gap-3"
-            >
-              <ExternalLink className="w-5 h-5" />
-              View More Pictures
+          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mt-12">
+            <Button onClick={openMorePics} className="bg-primary text-white hover:opacity-90 font-jetbrains font-semibold px-8 py-6 rounded-xl flex items-center gap-3">
+              <ExternalLink className="w-5 h-5" /> View More Pictures
             </Button>
-            <Button
-              onClick={handleScrollToTop}
-              variant="outline"
-              className="glass-button border-cyber-blue/30 text-cyber-blue hover:text-white font-orbitron font-semibold text-lg px-8 py-4 rounded-xl glow-hover transition-all duration-300 transform hover:scale-105 flex items-center gap-3"
-            >
-              <Home className="w-5 h-5" />
-              Back to Home
+            <Button onClick={handleScrollToTop} variant="outline" className="border-border bg-white text-foreground hover:bg-secondary font-jetbrains font-semibold px-8 py-6 rounded-xl flex items-center gap-3">
+              <Home className="w-5 h-5" /> Back to Home
             </Button>
           </div>
         </div>

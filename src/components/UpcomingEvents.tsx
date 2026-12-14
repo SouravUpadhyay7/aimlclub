@@ -1,6 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
-import { Calendar, Clock, Users, MapPin, User } from 'lucide-react';
+import { Calendar, Clock, Users, MapPin, User, CalendarClock } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { SpotlightCard } from '@/components/ui/spotlight-card';
+import FeaturedEvent from '@/components/FeaturedEvent';
+import { SectionHeading } from '@/components/ui/section-heading';
 
 
 
@@ -76,129 +80,47 @@ const UpcomingEvents = () => {
   };
 
   return (
-    <section id="events" ref={sectionRef} className="py-20 px-4 relative animated-bg">
-      {/* Neural Network Background */}
-      <div className="neural-network">
-        {[...Array(12)].map((_, i) => (
-          <div
-            key={i}
-            className="neural-node"
-            style={{
-              left: `${8 + (i * 8)}%`,
-              top: `${10 + Math.random() * 80}%`,
-              animationDelay: `${i * 0.4}s`
-            }}
-          />
-        ))}
-        {[...Array(10)].map((_, i) => (
-          <div
-            key={`connection-${i}`}
-            className="neural-connection"
-            style={{
-              left: `${5 + (i * 10)}%`,
-              top: `${20 + Math.random() * 60}%`,
-              width: `${60 + Math.random() * 120}px`,
-              animationDelay: `${i * 0.6}s`
-            }}
-          />
-        ))}
-      </div>
-
+    <section id="events" ref={sectionRef} className="py-28 px-4 relative">
       <div className="max-w-6xl mx-auto relative z-10">
-        <div className={`text-center mb-16 transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
-          <h2 className="text-5xl md:text-6xl font-orbitron font-bold neon-text mb-6">
-            Upcoming Events
-          </h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-neon-green to-electric-red mx-auto mb-8" />
-          <p className="text-xl text-foreground/80 max-w-2xl mx-auto">
-            Join us for exciting workshops, hackathons, and learning opportunities
-          </p>
-        </div>
-        
-        <div className="grid md:grid-cols-3 gap-8">
-          {allEvents.map((event: any, index: number) => (
-            <div 
-              key={event.id}
-              className={`scale-in ${isVisible ? 'animate' : ''}`}
-              style={{ animationDelay: `${index * 0.3}s` }}
-            >
-              <div className="cyber-card p-6 rounded-2xl h-full flex flex-col group glow-green-hover hover:scale-105 transition-all duration-500">
-                <div className="flex-1">
-                  {/* Show admin uploaded image or static event image */}
-                  {event.image && (
-                    <div className="relative mb-4 rounded-lg overflow-hidden">
-                      <img
-                        src={event.image}
-                        alt={event.title}
-                        className="w-full h-48 object-cover transition-transform duration-300 group-hover:scale-110"
-                      />
-                      {/* Show level badge only for static events */}
-                      {event.level && (
-                        <div className="absolute top-2 left-2">
-                          <span className="px-3 py-1 bg-neon-green/20 text-neon-green border border-neon-green/30 rounded-full text-sm font-medium backdrop-blur-sm">
-                            {event.level}
-                          </span>
-                        </div>
-                      )}
-                      <div className="absolute top-2 right-2 w-8 h-8 bg-electric-red/20 rounded-full animate-pulse backdrop-blur-sm" />
-                    </div>
-                  )}
+        <SectionHeading eyebrow="What's Next" title="Upcoming Events" subtitle="Free sessions you can walk into. Here is what is coming up next." />
 
-                  <h3 className="text-2xl font-orbitron font-bold text-gradient mb-3">
-                    {event.title}
-                  </h3>
-
-                  <p className="text-foreground/80 mb-6 leading-relaxed">
-                    {event.description}
-                  </p>
-
-                  <div className="space-y-3 mb-6">
-                    <div className="flex items-center text-cyber-blue">
-                      <Calendar className="w-4 h-4 mr-2" />
-                      <span className="text-sm">
-                        {event.date.includes('-') ? new Date(event.date).toLocaleDateString() : event.date}
-                      </span>
-                    </div>
-                    <div className="flex items-center text-neon-green">
-                      <Clock className="w-4 h-4 mr-2" />
-                      <span className="text-sm">
-                        {event.time.includes(':') && event.time.length === 5
-                          ? new Date(`2000-01-01T${event.time}`).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})
-                          : event.time
-                        }
-                      </span>
-                    </div>
-                    {event.teacher && (
-                      <div className="flex items-center text-cosmic-purple">
-                        <User className="w-4 h-4 mr-2" />
-                        <span className="text-sm">{event.teacher}</span>
+        {allEvents.length === 0 ? (
+          <FeaturedEvent />
+        ) : (
+          <div className="grid md:grid-cols-3 gap-6">
+            {allEvents.map((event: any, index: number) => (
+              <motion.div key={event.id} initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: index * 0.1 }}>
+                <SpotlightCard className="h-full">
+                  <div className="p-6 flex flex-col h-full">
+                    {event.image && (
+                      <div className="relative mb-4 rounded-2xl overflow-hidden">
+                        <img src={event.image} alt={event.title} className="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-110" />
+                        {event.level && (
+                          <span className="absolute top-3 left-3 px-3 py-1 bg-black/60 text-neon-green border border-neon-green/30 rounded-full text-xs font-jetbrains backdrop-blur">{event.level}</span>
+                        )}
                       </div>
                     )}
-                    {event.location && (
-                      <div className="flex items-center text-electric-red">
-                        <MapPin className="w-4 h-4 mr-2" />
-                        <span className="text-sm">{event.location}</span>
-                      </div>
-                    )}
-                    {event.attendees && (
-                      <div className="flex items-center text-electric-red">
-                        <Users className="w-4 h-4 mr-2" />
-                        <span className="text-sm">{event.attendees}</span>
-                      </div>
-                    )}
+                    <h3 className="text-xl font-orbitron font-bold text-gradient mb-3">{event.title}</h3>
+                    <p className="text-foreground/75 mb-5 leading-relaxed text-sm flex-1">{event.description}</p>
+                    <div className="space-y-2 mb-6 text-sm">
+                      <div className="flex items-center text-cyber-blue"><Calendar className="w-4 h-4 mr-2" />{event.date.includes('-') ? new Date(event.date).toLocaleDateString() : event.date}</div>
+                      <div className="flex items-center text-neon-green"><Clock className="w-4 h-4 mr-2" />{event.time.includes(':') && event.time.length === 5 ? new Date(`2000-01-01T${event.time}`).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : event.time}</div>
+                      {event.teacher && <div className="flex items-center text-cosmic-purple"><User className="w-4 h-4 mr-2" />{event.teacher}</div>}
+                      {event.location && <div className="flex items-center text-electric-red"><MapPin className="w-4 h-4 mr-2" />{event.location}</div>}
+                      {event.attendees && <div className="flex items-center text-electric-red"><Users className="w-4 h-4 mr-2" />{event.attendees}</div>}
+                    </div>
+                    <Button
+                      onClick={() => (event.slug ? handleExploreEvent(event.slug) : alert('Event details coming soon!'))}
+                      className="w-full bg-secondary border border-border text-foreground hover:bg-primary hover:text-white font-orbitron font-semibold transition-all"
+                    >
+                      {event.slug ? 'Explore Event' : 'View Details'}
+                    </Button>
                   </div>
-                </div>
-                
-                <Button
-                  onClick={() => event.slug ? handleExploreEvent(event.slug) : alert('Event details coming soon!')}
-                  className="w-full bg-transparent border-2 border-cyber-blue text-cyber-blue hover:bg-cyber-blue hover:text-deep-space font-orbitron font-semibold transition-all duration-300 group-hover:border-neon-green group-hover:text-neon-green"
-                >
-                  {event.slug ? 'Explore Event' : 'View Details'}
-                </Button>
-              </div>
-            </div>
-          ))}
-        </div>
+                </SpotlightCard>
+              </motion.div>
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );

@@ -1,104 +1,36 @@
-import { useEffect, useRef, useState } from 'react';
+import { motion } from 'framer-motion';
+import { SpotlightCard } from '@/components/ui/spotlight-card';
+import { SectionHeading } from '@/components/ui/section-heading';
+import { Rocket, Brain, Users, Code2, Trophy } from 'lucide-react';
+import { BentoGrid, type BentoItem } from '@/components/ui/bento-grid';
 
-const About = () => {
-  const [isVisible, setIsVisible] = useState(false);
-  const sectionRef = useRef(null);
+const pillars: BentoItem[] = [
+  { title: 'Innovation Hub', description: 'Explore cutting-edge AI technologies and work on real-world projects with a team that ships.', icon: <Rocket className="w-5 h-5 text-neon-green" />, status: 'Build', tags: ['Projects', 'AI', 'ML'], colSpan: 2, hasPersistentHover: true },
+  { title: 'Knowledge Sharing', description: 'Learn from industry experts, workshops, and collaborative study groups.', icon: <Brain className="w-5 h-5 text-electric-red" />, tags: ['Workshops', 'Mentors'] },
+  { title: 'Community Building', description: 'Connect with like-minded peers and build lasting professional networks.', icon: <Users className="w-5 h-5 text-cyber-blue" />, tags: ['Network', 'Peers'] },
+  { title: 'Hands-on Coding', description: 'From data wrangling to neural networks, we learn by building, breaking and iterating together.', icon: <Code2 className="w-5 h-5 text-neon-green" />, tags: ['Python', 'Deep Learning'], colSpan: 2 },
+  { title: 'Hackathons & Contests', description: 'Compete, collaborate and showcase what you have built for the campus and beyond.', icon: <Trophy className="w-5 h-5 text-cyber-blue" />, tags: ['Compete', 'Showcase'] },
+];
 
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setIsVisible(true);
-          }
-        });
-      },
-      { threshold: 0.1 }
-    );
 
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
-
-    return () => observer.disconnect();
-  }, []);
-
-  return (
-    <section id="about" ref={sectionRef} className="py-20 px-4 relative animated-bg">
-      {/* Floating Particles Background */}
-      <div className="floating-particles">
-        {[...Array(6)].map((_, i) => (
-          <div
-            key={i}
-            className="particle"
-            style={{
-              left: `${Math.random() * 100}%`,
-              animationDelay: `${Math.random() * 20}s`,
-              animationDuration: `${20 + Math.random() * 10}s`
-            }}
-          />
-        ))}
-      </div>
-
-      <div className="max-w-6xl mx-auto relative z-10">
-        <div className={`text-center mb-16 transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
-          <h2 className="text-5xl md:text-6xl font-orbitron font-bold neon-text mb-6">
-            About us
-          </h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-cyber-blue to-neon-green mx-auto mb-8" />
-        </div>
-        
-        <div className="grid md:grid-cols-2 gap-12 items-center">
-          <div className={`fade-in-left ${isVisible ? 'animate' : ''}`}>
-            <div className="glass-card-premium p-8 rounded-2xl">
-              <h3 className="text-3xl font-orbitron font-semibold text-gradient mb-6">
-                Our Mission
-              </h3>
-              <p className="text-lg text-foreground/90 leading-relaxed mb-6">
-                PredAIction is the premier Artificial Intelligence and Machine Learning club at Techno Bengal Institute of Technology Kolkata , 
-                dedicated to fostering innovation, learning, and collaboration in the rapidly evolving world of AI/ML.
-              </p>
-              <p className="text-lg text-foreground/90 leading-relaxed">
-                We believe in empowering students with cutting-edge knowledge, hands-on experience, and the 
-                skills needed to become tomorrow's AI pioneers and tech leaders.
-              </p>
+const About = () => (
+  <section id="about" className="py-28 px-4 relative">
+    <div className="max-w-6xl mx-auto relative z-10">
+      <SectionHeading eyebrow="About Us" title="Where Curiosity Meets Code" />
+      <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }} className="mb-6">
+        <SpotlightCard>
+          <div className="p-8 md:p-12 grid md:grid-cols-3 gap-8 items-center">
+            <h3 className="font-orbitron font-bold text-3xl text-gradient">Our Mission</h3>
+            <div className="md:col-span-2 space-y-4 text-lg text-foreground/80 leading-relaxed">
+              <p>PredAIction is the premier Artificial Intelligence and Machine Learning club at Techno Bengal Institute of Technology, Kolkata, dedicated to fostering innovation, learning, and collaboration in the rapidly evolving world of AI/ML.</p>
+              <p>We believe in empowering students with cutting-edge knowledge, hands-on experience, and the skills needed to become tomorrow's AI pioneers and tech leaders.</p>
             </div>
           </div>
-          
-          <div className={`fade-in-right ${isVisible ? 'animate' : ''}`}>
-            <div className="space-y-6">
-              <div className="glass-tinted p-6 rounded-xl glow-hover">
-                <h4 className="text-xl font-orbitron font-semibold neon-green-text mb-3">
-                  🚀 Innovation Hub
-                </h4>
-                <p className="text-foreground/80">
-                  Explore cutting-edge AI technologies and work on real-world projects
-                </p>
-              </div>
-              
-              <div className="glass-frosted p-6 rounded-xl glow-hover">
-                <h4 className="text-xl font-orbitron font-semibold neon-red-text mb-3">
-                  🧠 Knowledge Sharing
-                </h4>
-                <p className="text-foreground/80">
-                  Learn from industry experts, workshops, and collaborative study groups
-                </p>
-              </div>
-              
-              <div className="glass-card-subtle p-6 rounded-xl glow-hover">
-                <h4 className="text-xl font-orbitron font-semibold text-cyber-blue mb-3">
-                  🌟 Community Building
-                </h4>
-                <p className="text-foreground/80">
-                  Connect with like-minded peers and build lasting professional networks
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-};
+        </SpotlightCard>
+      </motion.div>
+      <BentoGrid items={pillars} />
+    </div>
+  </section>
+);
 
 export default About;
